@@ -32,8 +32,8 @@ def deliver(line: str) -> pathlib.Path:
     """Refuse anything the gate would refuse, then write the line."""
     if not 1 <= len(line) <= MAX_CHARS:
         raise ValueError(f"line is {len(line)} chars, gate allows 1-{MAX_CHARS}")
-    if "\n" in line:
-        raise ValueError("a one-liner must stay on one line")
+    if "\n" in line or line != line.strip():
+        raise ValueError("a one-liner stays on one line, unpadded")
     folder = output_folder()
     folder.mkdir(parents=True, exist_ok=True)
     destination = folder / "entry.txt"
